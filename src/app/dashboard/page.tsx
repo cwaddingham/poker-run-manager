@@ -38,26 +38,6 @@ interface DashboardData {
   checkins: CheckIn[];
 }
 
-const SUIT_COLORS: Record<string, string> = {
-  H: "text-red-600",
-  D: "text-red-600",
-  S: "text-gray-900",
-  C: "text-gray-900",
-};
-
-const SUIT_SYMBOLS: Record<string, string> = {
-  S: "♠", H: "♥", D: "♦", C: "♣",
-};
-
-function suitColor(code: string) {
-  const suit = code.slice(-1).toUpperCase();
-  return SUIT_COLORS[suit] ?? "text-gray-900";
-}
-
-function suitSymbol(code: string) {
-  const suit = code.slice(-1).toUpperCase();
-  return SUIT_SYMBOLS[suit] ?? suit;
-}
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -201,11 +181,6 @@ export default function DashboardPage() {
                     <p className={`font-medium text-sm truncate ${isDone ? "text-gray-900" : "text-gray-500"}`}>
                       {stop.location_name}
                     </p>
-                    {isDone && checkin && (
-                      <p className={`text-xs font-semibold ${suitColor(checkin.card_drawn)}`}>
-                        {checkin.card_drawn.slice(0, -1)}{suitSymbol(checkin.card_drawn)}
-                      </p>
-                    )}
                     {!isDone && isOpen && (
                       <p className="text-xs text-green-600 font-medium">Open — scan QR to check in</p>
                     )}
@@ -213,6 +188,10 @@ export default function DashboardPage() {
                       <p className="text-xs text-gray-400">Not yet open</p>
                     )}
                   </div>
+
+                  {isDone && checkin && (
+                    <PlayingCard code={checkin.card_drawn} mini />
+                  )}
 
                   {isDone && (
                     <Link
