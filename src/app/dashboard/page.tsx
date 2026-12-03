@@ -157,12 +157,36 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        {/* Hand label — shown once all stops visited */}
+        {/* Hand summary — shown once all stops visited */}
         {isComplete && rider.hand_label && (
           <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 mb-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 mb-3">
               Your Hand
             </p>
+            {/* Fanned card spread */}
+            <div className="relative flex justify-center mb-4" style={{ height: "7rem" }}>
+              {checkins.map((c, i) => {
+                const total = checkins.length;
+                const mid = (total - 1) / 2;
+                const offset = i - mid;
+                const rotate = offset * 8;
+                const translateX = offset * 22;
+                const translateY = Math.abs(offset) * 4;
+                return (
+                  <div
+                    key={c.stop_id}
+                    className="absolute"
+                    style={{
+                      transform: `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`,
+                      transformOrigin: "bottom center",
+                      zIndex: i,
+                    }}
+                  >
+                    <PlayingCard code={c.card_drawn} />
+                  </div>
+                );
+              })}
+            </div>
             <p className="text-2xl font-bold text-gray-900">{rider.hand_label}</p>
           </div>
         )}
